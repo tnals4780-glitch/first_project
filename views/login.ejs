@@ -1,0 +1,139 @@
+<%- include('partials/header', { title: '로그인' }) %>
+
+<div class="form-card">
+  <p class="page-label">LOGIN</p>
+  <h1 class="page-title">로그인</h1>
+  <p class="page-desc">회원 유형을 고른 뒤 아이디와 비밀번호를 입력해 주세요.</p>
+
+  <!-- 서버에서 error 를 넘겨주면 빨간 안내 문구가 보입니다. -->
+  <% if (locals.error) { %>
+    <div class="alert alert-error"><%= error %></div>
+  <% } %>
+
+  <!-- 서버에서 message 를 넘겨주면 초록 안내 문구가 보입니다. (예: 회원가입 완료) -->
+  <% if (locals.message) { %>
+    <div class="alert alert-success"><%= message %></div>
+  <% } %>
+
+  <!--
+    [요청] POST /login
+    req.body.loginType  →  'user'(일반 회원) 또는 'admin'(관리자)
+    req.body.userid, req.body.password
+  -->
+  <form action="/login" method="post" id="loginForm">
+
+    <!-- 회원 유형 선택 (일반 / 관리자) -->
+    <div class="login-type">
+      <label>
+        <input type="radio" name="loginType" value="user"
+               <%= locals.loginType === 'admin' ? '' : 'checked' %>>
+        <span>일반 회원</span>
+      </label>
+      <label>
+        <input type="radio" name="loginType" value="admin"
+               <%= locals.loginType === 'admin' ? 'checked' : '' %>>
+        <span>관리자</span>
+      </label>
+    </div>
+
+    <div class="form-group">
+      <label for="userid">아이디</label>
+      <input type="text" id="userid" name="userid" placeholder="아이디" required
+             value="<%= locals.userid || '' %>">
+    </div>
+
+    <div class="form-group">
+      <label for="password">비밀번호</label>
+      <input type="password" id="password" name="password" placeholder="비밀번호" required>
+    </div>
+
+    <button type="submit" class="btn btn-primary btn-block" id="loginBtn">로그인</button>
+  </form>
+
+  <div class="form-links">
+    <a href="#" data-open-modal="findIdModal">아이디 찾기</a>
+    <span>|</span>
+    <a href="#" data-open-modal="findPwModal">비밀번호 찾기</a>
+    <span>|</span>
+    <a href="/join">회원가입</a>
+  </div>
+</div>
+
+
+<!-- =====================================================
+     아이디 찾기 모달
+     [요청] POST /find-id   (JSON)  { name, email }
+     [응답] 찾았을 때    { success: true,  userid: 'hong123' }
+            못 찾았을 때 { success: false, message: '일치하는 회원이 없습니다.' }
+     ===================================================== -->
+<div class="modal" id="findIdModal">
+  <div class="modal-box">
+    <button type="button" class="modal-close" data-close-modal aria-label="닫기">&times;</button>
+
+    <p class="page-label">FIND ID</p>
+    <h2 class="modal-title">아이디 찾기</h2>
+    <p class="page-desc">가입할 때 입력한 이름과 이메일을 입력해 주세요.</p>
+
+    <form id="findIdForm">
+      <div class="form-group">
+        <label for="findIdName">이름</label>
+        <input type="text" id="findIdName" placeholder="홍길동" required>
+      </div>
+
+      <div class="form-group">
+        <label for="findIdEmail">이메일</label>
+        <input type="email" id="findIdEmail" placeholder="hong@example.com" required>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-block">찾기</button>
+    </form>
+
+    <!-- 결과가 표시되는 곳 (처음에는 숨겨져 있음) -->
+    <div class="result-box" id="findIdResult"></div>
+  </div>
+</div>
+
+
+<!-- =====================================================
+     비밀번호 찾기 모달
+     [요청] POST /find-pw   (JSON)  { userid, name, email }
+     [응답] 확인됐을 때  { success: true,  tempPassword: 'a1b2c3' }
+            못 찾았을 때 { success: false, message: '일치하는 회원이 없습니다.' }
+     ※ 서버는 임시 비밀번호를 만들어 DB에 저장(UPDATE)한 뒤 알려줍니다.
+     ===================================================== -->
+<div class="modal" id="findPwModal">
+  <div class="modal-box">
+    <button type="button" class="modal-close" data-close-modal aria-label="닫기">&times;</button>
+
+    <p class="page-label">FIND PASSWORD</p>
+    <h2 class="modal-title">비밀번호 찾기</h2>
+    <p class="page-desc">본인 확인이 되면 임시 비밀번호를 알려 드려요.</p>
+
+    <form id="findPwForm">
+      <div class="form-group">
+        <label for="findPwUserid">아이디</label>
+        <input type="text" id="findPwUserid" placeholder="아이디" required>
+      </div>
+
+      <div class="form-group">
+        <label for="findPwName">이름</label>
+        <input type="text" id="findPwName" placeholder="홍길동" required>
+      </div>
+
+      <div class="form-group">
+        <label for="findPwEmail">이메일</label>
+        <input type="email" id="findPwEmail" placeholder="hong@example.com" required>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-block">임시 비밀번호 받기</button>
+    </form>
+
+    <div class="result-box" id="findPwResult"></div>
+  </div>
+</div>
+
+<script src="/js/login.js"></script>
+<script src="/js/find-id.js"></script>
+<script src="/js/find-pw.js"></script>
+
+<%- include('partials/footer') %>

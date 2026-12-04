@@ -1,0 +1,41 @@
+<%- include('partials/header', { title: '' }) %>
+
+<section class="hero">
+  <p class="hero-label">NODE.JS MINI PROJECT</p>
+
+  <% if (locals.user) { %>
+    <h1 class="hero-title"><%= user.name %>님,<br>다시 오신 걸 환영합니다</h1>
+    <p class="hero-desc">마이페이지에서 내 정보를 확인하고 수정할 수 있어요.</p>
+    <div class="btn-row">
+      <a href="/mypage" class="btn btn-primary">마이페이지</a>
+      <a href="/logout" class="btn btn-outline">로그아웃</a>
+    </div>
+  <% } else { %>
+    <h1 class="hero-title">회원관리 시스템</h1>
+    <p class="hero-desc">프론트엔드 · 백엔드 · 데이터베이스가 연결되는 흐름을 직접 만들어 봅니다.</p>
+    <div class="btn-row">
+      <a href="/login" class="btn btn-primary">로그인</a>
+      <a href="/join" class="btn btn-outline">회원가입</a>
+    </div>
+  <% } %>
+</section>
+
+<section class="feature-grid">
+  <div class="feature-card">
+    <span class="num">1</span>
+    <h3>화면 (Front-end)</h3>
+    <p>HTML · CSS · JavaScript로 만든 화면에서 사용자가 정보를 입력합니다.</p>
+  </div>
+  <div class="feature-card">
+    <span class="num">2</span>
+    <h3>서버 (Back-end)</h3>
+    <p>Node.js · Express가 요청을 받아 처리하고 알맞은 화면을 돌려줍니다.</p>
+  </div>
+  <div class="feature-card">
+    <span class="num">3</span>
+    <h3>데이터베이스 (DB)</h3>
+    <p>MySQL에 회원 정보를 저장하고, 필요할 때 꺼내서 사용합니다.</p>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

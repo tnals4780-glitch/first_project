@@ -1,0 +1,47 @@
+<%- include('partials/header', { title: '마이페이지' }) %>
+
+<div class="form-card wide">
+  <p class="page-label">MY PAGE</p>
+  <h1 class="page-title">마이페이지</h1>
+  <p class="page-desc">내 회원 정보를 확인할 수 있어요.</p>
+
+  <% if (locals.message) { %>
+    <div class="alert alert-success"><%= message %></div>
+  <% } %>
+
+  <!--
+    [필요한 데이터] user  (로그인한 회원 1명의 정보)
+    user.userid, user.name, user.email, user.phone, user.created_at
+  -->
+  <dl class="info-list">
+    <div class="info-row">
+      <dt>아이디</dt>
+      <dd><%= user.userid %></dd>
+    </div>
+    <div class="info-row">
+      <dt>이름</dt>
+      <dd><%= user.name %></dd>
+    </div>
+    <div class="info-row">
+      <dt>이메일</dt>
+      <dd><%= user.email %></dd>
+    </div>
+    <div class="info-row">
+      <dt>전화번호</dt>
+      <dd><%= user.phone || '-' %></dd>
+    </div>
+    <div class="info-row">
+      <dt>가입일</dt>
+      <dd><%= user.created_at ? new Date(user.created_at).toLocaleDateString('ko-KR') : '-' %></dd>
+      <!-- new Date JavaScrip에서 제공하는 문법= 날짜,시분초까지, 뒤의 함수를 설정해서 년,월,일까지 설정 -->
+       <!-- JavaScript 삼항연산자 : 조건식? True일때 : false일때 -->
+    </div>
+  </dl>
+
+  <div class="btn-row">
+    <a href="/mypage/edit" class="btn btn-primary">정보 수정</a>
+    <a href="/mypage/withdraw" class="btn btn-outline">회원 탈퇴</a>
+  </div>
+</div>
+
+<%- include('partials/footer') %>

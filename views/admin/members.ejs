@@ -1,0 +1,57 @@
+<%- include('../partials/header', { title: '회원 목록' }) %>
+
+<div class="list-header">
+  <div>
+    <p class="page-label">ADMIN</p>
+    <h1 class="page-title">회원 목록</h1>
+  </div>
+  <p class="list-count">전체 회원 <strong><%= members.length %></strong>명</p>
+</div>
+
+<!--
+  [필요한 데이터] members  (회원 여러 명이 담긴 배열)
+  예) [ { id: 1, userid: 'hong123', name: '홍길동', email: '...', phone: '...',
+          role: 'user', created_at: ... }, ... ]
+-->
+<div class="table-wrap">
+  <table class="member-table">
+    <thead>
+      <tr>
+        <th>번호</th>
+        <th>아이디</th>
+        <th>이름</th>
+        <th>이메일</th>
+        <th>전화번호</th>
+        <th>권한</th>
+        <th>가입일</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% if (members.length === 0) { %>
+        <tr>
+          <td colspan="7" class="empty">아직 가입한 회원이 없습니다.</td>
+        </tr>
+      <% } %>
+
+      <% members.forEach(function (member) { %>
+        <tr>
+          <td><%= member.id %></td>
+          <td><%= member.userid %></td>
+          <td><%= member.name %></td>
+          <td><%= member.email %></td>
+          <td><%= member.phone || '-' %></td>
+          <td>
+            <% if (member.role === 'admin') { %>
+              <span class="role role-admin">관리자</span>
+            <% } else { %>
+              <span class="role role-user">일반</span>
+            <% } %>
+          </td>
+          <td><%= member.created_at ? new Date(member.created_at).toLocaleDateString('ko-KR') : '-' %></td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>
+
+<%- include('../partials/footer') %>

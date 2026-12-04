@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= locals.title ? title + ' | ' : '' %>회원관리 시스템</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+  <!--
+    상단 메뉴
+    - 서버에서 user 를 넘겨주면 "로그인 후" 메뉴가 보입니다.
+    - user 를 넘겨주지 않으면 "로그인 전" 메뉴가 보입니다.
+  -->
+  <header class="header">
+    <div class="header-inner">
+      <a href="/" class="logo">MEMBER<span>.</span>SYSTEM</a>
+
+      <nav class="nav">
+        <% if (locals.user) { %>
+          <span class="nav-user">
+            <strong><%= user.name %></strong>님
+            <% if (user.role === 'admin') { %><span class="badge-admin">관리자</span><% } %>
+          </span>
+          <% if (user.role === 'admin') { %>
+            <a href="/admin/members">회원목록</a>
+          <% } %>
+          <a href="/mypage">마이페이지</a>
+          <a href="/logout">로그아웃</a>
+        <% } else { %>
+          <a href="/login">로그인</a>
+          <a href="/join">회원가입</a>
+        <% } %>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main">
